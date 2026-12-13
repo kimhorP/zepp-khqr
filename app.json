@@ -4,7 +4,7 @@
     "appId": 1141254,
     "appName": "My KHQR",
     "appType": "app",
-    "version": { "code": 1, "name": "0.1.0" },
+    "version": { "code": 1, "name": "1.0.0" },
     "icon": "icon.png",
     "vender": "kimhorP",
     "description": "A gallery of your KHQR receive codes on your Amazfit watch."
