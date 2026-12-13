@@ -5,6 +5,6 @@
   "type": "module",
   "description": "KHQR code gallery for Amazfit watches.",
   "dependencies": {
-    "@zeppos/zml": "0.0.50"
+    "@zeppos/zml": "0.0.43"
   }
 }

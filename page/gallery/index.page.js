@@ -1,5 +1,6 @@
 import { BasePage } from '@zeppos/zml/base-page'
 import { push } from '@zos/router'
+import { setStatusBarVisible } from '@zos/ui'
 import { LocalStorage } from '@zos/storage'
 import {
   CODES_KEY,
@@ -72,8 +73,15 @@ Page(
     },
 
     build() {
+      // Hide the square-screen status bar so the header and row list use the
+      // full height and nothing is clipped by the 64 px system bar.
+      setStatusBarVisible(false)
       this.state.built = true
       this.render()
+    },
+
+    onDestroy() {
+      setStatusBarVisible(true)
     },
 
     render() {
@@ -83,14 +91,14 @@ Page(
       } catch (e) {
         clear(this.widgets)
         fill(0, 0, 390, 450, 0x000000)
-        text('KHQR error', 0, 150, 390, 30, 16, 0xff6b6b)
+        text('My KHQR error', 0, 140, 390, 36, 22, 0xff6b6b)
         text(
           String(e && e.message ? e.message : e),
           16,
-          190,
+          184,
           358,
-          140,
-          10,
+          150,
+          14,
           0xffffff
         )
       }
@@ -101,53 +109,57 @@ Page(
 
       const codes = this.state.codes || []
       fill(0, 0, 390, 450, 0x000000)
-      text('KHQR', 0, 12, 390, 32, 22, 0xffffff)
+      text('My KHQR', 0, 10, 390, 38, 30, 0xffffff)
       text(
-        codes.length ? codes.length + ' saved' : 'No codes yet',
+        codes.length === 0
+          ? 'No codes yet'
+          : codes.length === 1
+            ? '1 code saved'
+            : codes.length + ' codes saved',
         0,
-        42,
+        54,
         390,
-        18,
-        11,
-        0x8a8a8a
+        28,
+        20,
+        0xc7c7cc
       )
 
       if (!codes.length) {
-        text('Open the Zepp app', 24, 160, 342, 26, 15, 0xffffff)
+        text('Open the Zepp app', 24, 152, 342, 30, 22, 0xffffff)
         text(
-          'Profile > My Apps > KHQR > Settings',
+          'Profile > My Apps > My KHQR > Settings',
           24,
-          188,
+          190,
           342,
-          22,
-          11,
-          0x8a8a8a
+          28,
+          18,
+          0xc7c7cc
         )
         text(
           'Add a label and paste the KHQR text.',
           24,
-          214,
+          222,
           342,
-          40,
-          11,
-          0x8a8a8a
+          50,
+          18,
+          0xc7c7cc
         )
         return
       }
 
       const visible = codes.slice(0, 5)
-      const rowH = 54
-      const gap = 8
-      const top = 76
+      const rowH = 58
+      const gap = 6
+      const top = 90
 
       visible.forEach((code, i) => {
         const y = top + i * (rowH + gap)
         this.widgets.push(fill(16, y, 358, rowH, 0x1c1c1e))
-        this.widgets.push(text(code.label, 24, y + 6, 300, 24, 15, 0xffffff))
+        this.widgets.push(text(code.label, 24, y + 6, 290, 26, 22, 0xffffff))
         this.widgets.push(
-          text(code.bank || 'KHQR', 24, y + 30, 300, 16, 10, 0x8a8a8a)
+          text(code.bank || 'KHQR', 24, y + 33, 290, 20, 17, 0xc7c7cc)
         )
-        this.widgets.push(text('>', 330, y, 32, rowH, 18, 0x8a8a8a))
+        this.widgets.push(text('>', 330, y, 32, rowH, 26, 0xc7c7cc))
         this.widgets.push(
           tap(16, y, 358, rowH, {
             clickUp: () => this.open(i)
@@ -156,7 +168,7 @@ Page(
       })
 
       if (codes.length > visible.length) {
-        text('More codes in the Zepp app', 0, 400, 390, 18, 9, 0x8a8a8a)
+        text('More codes in the Zepp app', 0, 410, 390, 22, 16, 0xc7c7cc)
       }
     },
 

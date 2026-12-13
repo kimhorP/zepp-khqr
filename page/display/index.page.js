@@ -61,33 +61,37 @@ Page(
     build() {
       const code = this.state.code || SAMPLE_CODE
 
+      // The square-screen status bar takes the top 64 px. Hide it so the
+      // title and the top of the QR are not clipped.
+      hmUI.setStatusBarVisible(false)
+
       fill(0, 0, 390, 450, 0x000000)
-      text(code.label, 0, 10, 390, 34, 17, 0xffffff)
+      text(code.label, 0, 8, 390, 40, 26, 0xffffff)
       try {
         hmUI.createWidget(hmUI.widget.QRCODE, {
           content: code.payload,
-          x: px(30),
-          y: px(70),
-          w: px(330),
-          h: px(330),
-          bg_x: px(10),
-          bg_y: px(50),
-          bg_w: px(370),
-          bg_h: px(370),
+          x: px(24),
+          y: px(64),
+          w: px(342),
+          h: px(342),
+          bg_x: px(8),
+          bg_y: px(48),
+          bg_w: px(374),
+          bg_h: px(374),
           bg_radius: px(12)
         })
       } catch (e) {
         text(
           'QR render failed: ' + String(e && e.message ? e.message : e),
           20,
-          180,
+          175,
           350,
-          90,
-          11,
+          100,
+          16,
           0xff6b6b
         )
       }
-      text('Tap to close', 0, 424, 390, 20, 10, 0x8a8a8a)
+      text('Tap to close', 0, 424, 390, 24, 18, 0xc7c7cc)
       tap(0, 0, 390, 450, {
         clickUp: () => this.close()
       })
@@ -119,6 +123,7 @@ Page(
 
     onDestroy() {
       this.restoreBrightness()
+      hmUI.setStatusBarVisible(true)
     }
   })
 )
