@@ -1,0 +1,10 @@
+{
+  "name": "zepp-khqr",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "KHQR code gallery for Amazfit watches.",
+  "dependencies": {
+    "@zeppos/zml": "0.0.50"
+  }
+}

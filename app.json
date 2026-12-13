@@ -1,0 +1,35 @@
+{
+  "configVersion": "v3",
+  "app": {
+    "appId": 20002,
+    "appName": "KHQR",
+    "appType": "app",
+    "version": { "code": 1, "name": "0.1.0" },
+    "icon": "icon.png",
+    "vender": "zepp",
+    "description": "A gallery of your KHQR receive codes on your Amazfit watch."
+  },
+  "runtime": {
+    "apiVersion": { "minVersion": "3.6", "compatible": "3.6", "target": "3.6" }
+  },
+  "permissions": ["device:os.local_storage"],
+  "targets": {
+    "default": {
+      "module": {
+        "page": {
+          "pages": [
+            "page/gallery/index.page",
+            "page/display/index.page"
+          ]
+        },
+        "app-side": { "path": "app-side/index" },
+        "setting": { "path": "setting/index" }
+      },
+      "platforms": [{ "st": "s", "dw": 390 }],
+      "designWidth": 390
+    }
+  },
+  "i18n": { "en-US": { "appName": "KHQR" } },
+  "defaultLanguage": "en-US",
+  "debug": false
+}
