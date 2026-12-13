@@ -228,11 +228,11 @@ function deleteCode(props, index) {
   flash(props, 'Code removed.')
 }
 
-function addDemoCode(props) {
+function addSampleCode(props) {
   const codes = parseCodes(props.settingsStorage.getItem(CODES_KEY))
   codes.push(SAMPLE_CODE)
   writeCodes(props, codes)
-  flash(props, 'Demo code added.')
+  flash(props, 'Sample code added.')
 }
 
 function codeRow(props, code, index, total) {
@@ -316,9 +316,9 @@ AppSettingsPage({
         onClick: () => addCode(props)
       }),
       Button({
-        label: 'Add demo code',
+        label: 'Add sample code',
         style: S.secondaryButton,
-        onClick: () => addDemoCode(props)
+        onClick: () => addSampleCode(props)
       })
     ])
 
@@ -327,7 +327,7 @@ AppSettingsPage({
       codes.length === 0
         ? Text(
             { style: S.body },
-            'No codes yet. Add one above, or add the demo code to test the watch display.'
+            'No codes yet. Add one above, or add the sample code to test the watch display.'
           )
         : View(
             { style: S.list },

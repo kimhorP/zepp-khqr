@@ -34,7 +34,7 @@ KHQR keeps every receive code in one place on the watch. Tap the right one, show
 - **Offline after the first sync.** The Side Service sends codes over BLE. The watch keeps a local copy, so the gallery works without the phone.
 - **No network on the watch.** The device app makes no HTTP requests. Codes stay on the phone and the watch.
 - **Receive only.** No payments, no scanning, no transfers. The app only displays codes used to receive money.
-- **Demo payload.** An "Add demo code" button gives you a fake, not-payable payload for testing legibility before you add a real code.
+- **Sample payload.** An "Add sample code" button gives you a fake, not-payable payload for testing legibility before you add a real code.
 
 ## How it works
 
@@ -101,7 +101,7 @@ app-side/index.js      Side Service: settings storage and BLE sync
 page/gallery/          the saved-code list
 page/display/          full-screen QR and brightness
 setting/index.js       phone settings page
-shared/codes.js        code model and demo payload
+shared/codes.js        code model and sample payload
 utils/ui.js            small hmUI helpers
 public/logo.svg        logo
 ```
