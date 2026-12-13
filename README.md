@@ -125,3 +125,7 @@ v1 implementation. The watch gallery, phone settings, BLE sync, and full-screen 
 - [rub-qr](https://kimhorp.github.io/rub-qr/): browser-only QR encoder and decoder used to get payload text from a screenshot.
 
 Built with Zepp OS and the Zeus CLI.
+
+## Disclaimer
+
+This is an independent project. It is not affiliated with, endorsed by, or sponsored by Zepp Health, Amazfit, or any bank or payment provider. "Zepp" and "Amazfit" are trademarks of their respective owners.
